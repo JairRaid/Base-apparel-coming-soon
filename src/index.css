@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-white: hsl(0 100% 100%);
+  --color-black: hsl(0 0% 0%);
+  --color-gray-900: hsl(0 6% 24%);
+  --color-red-400: hsl(0 93% 68%);
+  --color-pink-400: hsl(0 36% 70%);
+
+  /* Typography */
+  --font-base: "Josefin Sans", sans-serif;
+
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-40: 40px;
+  --text-64: 64px;
+
+  --leading-100: 1;
+  --leading-110: 1.1;
+  --leading-155: 1.55;
+  --leading-215: 2.15;
+
+  --tracking-0: 0;
+  --tracking-10: 10px;
+  --tracking-175: 17.5px;
+
+  /* Spacing */
+  --spacing-0: 0;
+  --spacing-100: 8px;
+  --spacing-200: 16px;
+  --spacing-300: 24px;
+  --spacing-400: 32px;
+  --spacing-500: 40px;
+  --spacing-800: 64px;
+  --spacing-1000: 80px;
+  --spacing-1100: 88px;
+  --spacing-1700: 136px;
+
+  /* Breakpoints */
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1441px;
+
+  /* Gradient one */
+  --color-1-one: hsl(0 80% 86%);
+  --color-1-two: hsl(0 74% 74%);
+
+  /* Gradient two */
+  --color-2-one: hsl(0 0% 100%);
+  --color-2-two: hsl(0 100% 98%);
+
+  /* Gradient three */
+  --color-3-one: hsl(0 100% 97%);
+  --color-3-two: hsl(0 100% 100%);
+
+  --shadow-button: 0 15px 20px hsl(0 43% 60% / 0.25);
+}
+
+@layer base {
+  body {
+    @apply font-base bg-[hsl(0_100%_98%)];
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  input:-webkit-autofill:active {
+    -webkit-text-fill-color: hsl(0 6% 24%);
+    box-shadow: 0 0 0 1000px hsl(0 100% 98%) inset;
+  }
+
+  input:-moz-autofill {
+    -moz-text-fill-color: hsl(0 6% 24%);
+    box-shadow: 0 0 0 1000px hsl(0 100% 98%) inset;
+  }
+
+  input::placeholder {
+    @apply text-pink-400/50;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-gray-900 outline-offset-1;
+  }
+}
+
+@layer components {
+  body {
+    @apply lg:flex lg:justify-end xl:justify-center;
+  }
+
+  .page-shell {
+    @apply py-400
+    lg:ml-800 lg:py-1000 lg:pt-0;
+  }
+
+  .site-header {
+    @apply px-400
+    md:px-1000
+    lg:px-0 lg:absolute lg:pt-1000;
+  }
+
+  .logo {
+    @apply inline-flex;
+
+    img {
+      @apply lg:w-[9.8494rem] lg:h-auto;
+    }
+  }
+
+  .main-content {
+    @apply mt-400
+    lg:mt-0;
+  }
+
+  .hero {
+    @apply lg:grid lg:grid-cols-2;
+
+    .hero__image-container {
+      @apply lg:col-start-2 lg:col-end-3;
+    }
+
+    .hero__content {
+      @apply lg:row-start-1 lg:row-end-2 lg:self-center lg:translate-y-1000;
+    }
+
+    .hero__image {
+      @apply w-full h-full max-h-[25rem]
+      object-top object-cover
+      lg:w-auto lg:h-auto lg:max-h-none;
+    }
+
+    .hero__content {
+      @apply text-center
+      mt-800 mx-400
+      md:mt-800 md:max-w-[27.8125rem] md:mx-auto
+      lg:mt-0 lg:mx-0 lg:text-start;
+    }
+
+    .hero__title {
+      @apply font-light text-40 leading-100 tracking-10 text-pink-400
+      flex flex-col
+      md:text-64;
+
+      strong {
+        @apply font-semibold text-gray-900
+        max-w-[400px] mx-auto
+        md:leading-110
+        lg:mx-0;
+      }
+    }
+
+    .hero__description {
+      @apply font-normal text-14 leading-155 tracking-0 text-pink-400
+      max-w-[18.75rem] mx-auto
+      mt-200
+      md:text-16 md:max-w-[26.875rem] md:mt-400
+      lg:mt-400 lg:mx-0;
+    }
+
+    .newsletter-form {
+      @apply mt-400
+      lg:mt-400;
+    }
+  }
+}

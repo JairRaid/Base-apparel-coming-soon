@@ -1,0 +1,48 @@
+@reference "../index.css";
+
+@layer components {
+  .newsletter-form {
+    .newletter-form__field {
+      @apply relative;
+    }
+
+    .email {
+      @apply font-normal text-16 leading-215 text-gray-900
+      px-300 py-100 border-[.0625rem] border-pink-400 rounded-full
+      w-full max-h-[3rem]
+      md:max-h-[3.5rem];
+    }
+
+    .button-submit {
+      @apply bg-linear-to-br from-1-one to-1-two shadow-button
+      inline-flex justify-center items-center
+      absolute top-0 right-0
+      w-800 h-full rounded-full
+      md:w-[6.25rem];
+    }
+
+    .input-error {
+      @apply border-red-400;
+    }
+
+    .email-error {
+      @apply font-normal text-13 leading-215 tracking-0  text-red-400 text-start 
+      ml-300 mt-100;
+    }
+
+    .error-icon {
+      @apply absolute top-1/2 right-[calc(4rem+.375rem)] -translate-y-1/2
+      md:right-[calc(6.25rem+.375rem)];
+    }
+
+    .button-submit {
+      @apply transition duration-200;
+    }
+
+    .button-submit:hover,
+    .button-submit:focus-visible,
+    .button-submit:active {
+      @apply brightness-110 translate-y-[-2px];
+    }
+  }
+}

@@ -31,8 +31,8 @@ Your users should be able to:
 
 ### Links
 
-- Solution URL:
-- Live Site URL:
+- Solution URL: https://github.com/JairRaid/Base-apparel-coming-soon
+- Live Site URL: https://jairraid.github.io/Base-apparel-coming-soon/
 
 ## My process
 
